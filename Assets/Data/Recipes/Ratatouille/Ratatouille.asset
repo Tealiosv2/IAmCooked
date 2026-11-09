@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09468d309da2946f1bb9c04beed2eb79, type: 3}
+  m_Name: Ratatouille
+  m_EditorClassIdentifier: 
+  _recipeId: ratatouille
+  _displayName: Ratatouille
+  _chapter: 1
+  _steps:
+  - {fileID: 11400000, guid: 530a7cd622bc84a9bb08617dfca0c7d6, type: 2}
+  - {fileID: 11400000, guid: e6cacefcb6eef44c98135bebe4410327, type: 2}
+  - {fileID: 11400000, guid: 1181b29845d7d4e1a9f5049d50c45f21, type: 2}
+  - {fileID: 11400000, guid: e78c32191fd614b259e13f212240811b, type: 2}
+  - {fileID: 11400000, guid: a961e745f3beb40db88f2a25a4427881, type: 2}
+  - {fileID: 11400000, guid: c40c2b533ffb04bddbb28e55431dbc49, type: 2}
+  _rankThresholds:
+    _gold: 90
+    _silver: 75
+    _bronze: 50
