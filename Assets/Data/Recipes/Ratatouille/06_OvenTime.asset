@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebf20f1df50746eb9e1fe4548cebeb7, type: 3}
+  m_Name: 06_OvenTime
+  m_EditorClassIdentifier: 
+  _displayName: 'Oven: Time'
+  _instructions: Click to take the dish out at 40 minutes. It starts to burn after
+    50!
+  _weight: 0.125
+  _meterLabel: Bake time
+  _unitSuffix: ' min'
+  _startValue: 0
+  _endValue: 60
+  _duration: 6
+  _targetValue: 40
+  _warningValue: 50
+  _startDelay: 0.8
+  _tiers:
+    _tiers:
+    - _label: Perfect!
+      _maxDeviation: 2
+      _points: 100
+      _quality: 0
+    - _label: Good!
+      _maxDeviation: 5
+      _points: 70
+      _quality: 1
+    - _label: OK...
+      _maxDeviation: 10
+      _points: 40
+      _quality: 2
+    _fallback:
+      _label: Miss
+      _maxDeviation: 0
+      _points: 10
+      _quality: 3
+  _ovenAction: 2
+  _setsDoneness: 1
+  _cameraView:
+    _position: {x: 0, y: 1.7, z: -6.6}
+    _eulerAngles: {x: 8, y: 0, z: 0}
+    _fieldOfView: 45

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ebf20f1df50746eb9e1fe4548cebeb7, type: 3}
+  m_Name: 05_OvenTemperature
+  m_EditorClassIdentifier: 
+  _displayName: 'Oven: Temp'
+  _instructions: "The oven is heating up. Click when the needle hits the green zone
+    (190\xB0C)."
+  _weight: 0.125
+  _meterLabel: Temperature
+  _unitSuffix: "\xB0C"
+  _startValue: 100
+  _endValue: 250
+  _duration: 5
+  _targetValue: 190
+  _warningValue: -1
+  _startDelay: 0.8
+  _tiers:
+    _tiers:
+    - _label: Perfect!
+      _maxDeviation: 6
+      _points: 100
+      _quality: 0
+    - _label: Good!
+      _maxDeviation: 15
+      _points: 70
+      _quality: 1
+    - _label: OK...
+      _maxDeviation: 30
+      _points: 40
+      _quality: 2
+    _fallback:
+      _label: Miss
+      _maxDeviation: 0
+      _points: 10
+      _quality: 3
+  _ovenAction: 1
+  _setsDoneness: 0
+  _cameraView:
+    _position: {x: 0, y: 1.7, z: -6.6}
+    _eulerAngles: {x: 8, y: 0, z: 0}
+    _fieldOfView: 45

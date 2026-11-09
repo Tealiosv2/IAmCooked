@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e99be5321ee4d568609f71ef49e12f, type: 3}
+  m_Name: 02_Wash
+  m_EditorClassIdentifier: 
+  _displayName: Wash
+  _instructions: Drag each vegetable under the running tap and hold it there until
+    the bar fills.
+  _weight: 0
+  _ingredients:
+  - {fileID: 11400000, guid: 2179e8bbae34a42bcbf9f85539f46d41, type: 2}
+  - {fileID: 11400000, guid: 7d6f417275d8b42069e37c5b0e41e848, type: 2}
+  - {fileID: 11400000, guid: 9559f21edde09414db206d42562d5d9e, type: 2}
+  - {fileID: 11400000, guid: 302ff4075ca214f2381309a6d473f713, type: 2}
+  _washSeconds: 1.5
+  _streamRadius: 0.65
+  _cameraView:
+    _position: {x: 0, y: 5.4, z: -6.4}
+    _eulerAngles: {x: 38, y: 0, z: 0}
+    _fieldOfView: 45
