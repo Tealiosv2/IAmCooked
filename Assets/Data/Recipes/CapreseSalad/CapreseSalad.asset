@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09468d309da2946f1bb9c04beed2eb79, type: 3}
+  m_Name: CapreseSalad
+  m_EditorClassIdentifier: 
+  _recipeId: caprese_salad
+  _displayName: Caprese Salad
+  _chapter: 1
+  _steps:
+  - {fileID: 11400000, guid: 2911e2511f4b64acf88c484fd8a6512f, type: 2}
+  - {fileID: 11400000, guid: fe912cb5b267940c19f1e192b145f5d4, type: 2}
+  - {fileID: 11400000, guid: 684966bc1727b4fed9acfa95fb3e800c, type: 2}
+  - {fileID: 11400000, guid: 86bcc055ed12c458891f9002c8590ac2, type: 2}
+  _rankThresholds:
+    _gold: 90
+    _silver: 75
+    _bronze: 50
