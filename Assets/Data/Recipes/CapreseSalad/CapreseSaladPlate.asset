@@ -13,18 +13,18 @@ MonoBehaviour:
   m_Name: CapreseSaladPlate
   m_EditorClassIdentifier: 
   _displayName: Plate
-  _instructions: Drag the slices into position
+  _instructions: Drag each slice onto a see-through slice of the same kind to finish
+    the plate.
   _weight: 0.3
-  _slotCount: 8
-  _dishRadius: 1.9
+  _dishPosition: {x: -0.7, y: 0, z: 0.6}
+  _dishYaw: -90
+  _dishScale: 2.3
+  _trayPosition: {x: 3.5, y: 0, z: 0.4}
   _sliceDiameter: 0.6
-  _outerRadius: 1.4
-  _innerRadius: 0.25
-  _degreesPerSlot: 52
   _tiers:
     _tiers:
     - _label: Perfect!
-      _maxDeviation: 0.1
+      _maxDeviation: 0.12
       _points: 100
       _quality: 0
     - _label: Good!
@@ -41,9 +41,7 @@ MonoBehaviour:
       _points: 0
       _quality: 4
   _residualOffset: 0.5
-  _fallbackIngredients:
-  - {fileID: 11400000, guid: 91450d3adadf646c1b09cd62b36b5192, type: 2}
   _cameraView:
-    _position: {x: 0, y: 8.2, z: -0.15}
-    _eulerAngles: {x: 90, y: 0, z: 0}
+    _position: {x: 1, y: 5.6, z: -4.2}
+    _eulerAngles: {x: 48, y: 0, z: 0}
     _fieldOfView: 40

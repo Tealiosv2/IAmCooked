@@ -13,19 +13,18 @@ MonoBehaviour:
   m_Name: 04_Arrange
   m_EditorClassIdentifier: 
   _displayName: Arrange
-  _instructions: Drag a slice from the tray onto the glowing ring. Fill the spiral
-    from the outside in.
+  _instructions: 'Fill the dish: drag each slice onto a see-through slice of the same
+    vegetable.'
   _weight: 0.25
-  _slotCount: 12
-  _dishRadius: 1.9
+  _dishPosition: {x: -0.3, y: 0, z: 0.4}
+  _dishYaw: 0
+  _dishScale: 2.5
+  _trayPosition: {x: 3.5, y: 0, z: 0.4}
   _sliceDiameter: 0.6
-  _outerRadius: 1.4
-  _innerRadius: 0.25
-  _degreesPerSlot: 52
   _tiers:
     _tiers:
     - _label: Perfect!
-      _maxDeviation: 0.1
+      _maxDeviation: 0.12
       _points: 100
       _quality: 0
     - _label: Good!
@@ -42,12 +41,7 @@ MonoBehaviour:
       _points: 0
       _quality: 4
   _residualOffset: 0.5
-  _fallbackIngredients:
-  - {fileID: 11400000, guid: 2179e8bbae34a42bcbf9f85539f46d41, type: 2}
-  - {fileID: 11400000, guid: 7d6f417275d8b42069e37c5b0e41e848, type: 2}
-  - {fileID: 11400000, guid: 9559f21edde09414db206d42562d5d9e, type: 2}
-  - {fileID: 11400000, guid: 302ff4075ca214f2381309a6d473f713, type: 2}
   _cameraView:
-    _position: {x: 0, y: 8.2, z: -0.15}
-    _eulerAngles: {x: 90, y: 0, z: 0}
+    _position: {x: 1, y: 5.6, z: -4.2}
+    _eulerAngles: {x: 48, y: 0, z: 0}
     _fieldOfView: 40

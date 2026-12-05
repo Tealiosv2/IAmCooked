@@ -39,7 +39,7 @@ namespace ImCooked.MiniGames
         public void SetProgress(float progress)
         {
             Progress = Mathf.Clamp01(progress);
-            Greybox.SetDynamicColor(_body, Color.Lerp(Ingredient.RawColor, Ingredient.WashedColor, Progress));
+            IngredientVisuals.SetSkinColor(_body, Color.Lerp(Ingredient.RawColor, Ingredient.WashedColor, Progress));
             _bar.SetActive(Progress > 0f && !IsWashed);
             _barFill.localScale = new Vector3(BarWidth * Progress, 0.1f, 0.06f);
             _barFill.localPosition = new Vector3(-BarWidth * 0.5f * (1f - Progress), 0f, -0.01f);

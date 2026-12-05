@@ -26,3 +26,5 @@ MonoBehaviour:
     _gold: 90
     _silver: 75
     _bronze: 50
+  _platedModel: {fileID: 919132149155446097, guid: b1d4e311fc61040068fe7432a3295dcf, type: 3}
+  _assemblyModel: {fileID: 919132149155446097, guid: cd4cb9d56ca741409364d8cdaa2efe7e, type: 3}

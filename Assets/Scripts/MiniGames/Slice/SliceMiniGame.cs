@@ -40,6 +40,7 @@ namespace ImCooked.MiniGames
         private int _traySliceCount;
         private float _length;
         private float _thickness;
+        private float _displayScale;
         private bool _isSwiping;
 
         public bool IsAcceptingInput { get; private set; }
@@ -139,10 +140,12 @@ namespace ImCooked.MiniGames
             _pieces.Clear();
             _cutIndex = 0;
 
-            var size = ingredient.Size;
-            var scale = Mathf.Min(Config.DisplayLength / size.x, Config.MaxDisplayThickness / size.y);
-            _length = size.x * scale;
-            _thickness = size.y * scale;
+            // A model is measured as it lies on the board, so the guides sit on top of it.
+            var sliceable = SliceableMesh.For(ingredient);
+            var size = sliceable != null ? sliceable.Bounds.size : ingredient.Size;
+            _displayScale = Mathf.Min(Config.DisplayLength / size.x, Config.MaxDisplayThickness / size.y);
+            _length = size.x * _displayScale;
+            _thickness = size.y * _displayScale;
 
             _ingredientRoot = new GameObject(ingredient.DisplayName).transform;
             _ingredientRoot.SetParent(transform, false);
@@ -180,11 +183,24 @@ namespace ImCooked.MiniGames
 
             for (var i = 0; i < bounds.Count - 1; i++)
             {
-                var start = bounds[i] + (i > 0 ? CutGap * 0.5f : 0f);
-                var end = bounds[i + 1] - (i < bounds.Count - 2 ? CutGap * 0.5f : 0f);
+                // The knife takes a thin sliver at each cut, which opens a gap between the pieces.
+                var isFirst = i == 0;
+                var isLast = i == bounds.Count - 2;
+                var start = bounds[i] + (isFirst ? 0f : CutGap * 0.5f);
+                var end = bounds[i + 1] - (isLast ? 0f : CutGap * 0.5f);
                 var length = end - start;
                 if (length < 0.01f)
                 {
+                    continue;
+                }
+
+                var modelPiece = IngredientVisuals.CreatePiece(CurrentIngredient, _ingredientRoot,
+                    isFirst ? float.NegativeInfinity : start / _displayScale,
+                    isLast ? float.PositiveInfinity : end / _displayScale);
+                if (modelPiece != null)
+                {
+                    modelPiece.transform.localScale = Vector3.one * _displayScale;
+                    _pieces.Add(modelPiece);
                     continue;
                 }
 
@@ -197,7 +213,7 @@ namespace ImCooked.MiniGames
             }
         }
 
-        // Round ingredients are drawn as discs that follow a sphere's profile.
+        // Without a model, round ingredients are drawn as discs that follow a sphere's profile.
         private float PieceDiameter(float center)
         {
             if (CurrentIngredient.Shape != IngredientShape.Round)
@@ -296,7 +312,7 @@ namespace ImCooked.MiniGames
             RebuildPieces();
 
             ReportAction(ActionResult.FromTier(tier, _ingredientRoot.TransformPoint(new Vector3(cutX, _thickness + 0.25f, 0f))));
-            Context.Dish.PreparedSlices.Add(new SliceData(CurrentIngredient, UnevennessFor(tier.Quality)));
+            Context.Dish.PreparedSlices.Add(new SliceData(CurrentIngredient, UnevennessFor(tier.Quality), cutX / half));
 
             _cutIndex++;
             UpdateGuides();

@@ -44,8 +44,11 @@ namespace ImCooked.Core
             }
         }
 
-        /// <summary>For colors that change every frame (wash progress, oven glow).</summary>
-        public static void SetDynamicColor(Renderer renderer, Color color)
+        /// <summary>
+        /// For colors that change every frame (wash progress, oven glow). A material index limits the color to that
+        /// material, leaving the renderer's other materials as they are.
+        /// </summary>
+        public static void SetDynamicColor(Renderer renderer, Color color, int materialIndex = -1)
         {
             if (renderer == null)
             {
@@ -53,10 +56,25 @@ namespace ImCooked.Core
             }
 
             _block ??= new MaterialPropertyBlock();
-            renderer.GetPropertyBlock(_block);
+            if (materialIndex < 0)
+            {
+                renderer.GetPropertyBlock(_block);
+            }
+            else
+            {
+                renderer.GetPropertyBlock(_block, materialIndex);
+            }
+
             _block.SetColor(BaseColorId, color);
             _block.SetColor(ColorId, color);
-            renderer.SetPropertyBlock(_block);
+            if (materialIndex < 0)
+            {
+                renderer.SetPropertyBlock(_block);
+            }
+            else
+            {
+                renderer.SetPropertyBlock(_block, materialIndex);
+            }
         }
 
         public static Material GetMaterial(Color color)

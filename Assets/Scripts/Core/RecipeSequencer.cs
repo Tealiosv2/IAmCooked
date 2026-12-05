@@ -134,11 +134,7 @@ namespace ImCooked.Core
 
         private void ShowFinishedDish()
         {
-            var presentation = new GameObject("Finished Dish").transform;
-            presentation.SetParent(_stage, false);
-            Greybox.Create(PrimitiveType.Cube, "Table", presentation, new Vector3(0f, -0.1f, 0f),
-                new Vector3(12f, 0.2f, 8f), new Color(0.62f, 0.45f, 0.3f));
-            DishView.CreateFrom(Context.Dish, presentation, Vector3.zero);
+            FinishedDishPresentation.Create(_stage, _recipe, Context.Dish);
             _resultsView.ApplyTo(_camera);
         }
 

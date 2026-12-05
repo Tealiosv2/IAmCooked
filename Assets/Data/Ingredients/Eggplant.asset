@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Eggplant
   m_EditorClassIdentifier: 
   _displayName: Eggplant
+  _model: {fileID: 919132149155446097, guid: 29f83ae83f4cd433fa97516db63bf04b, type: 3}
   _shape: 0
   _size: {x: 1.5, y: 0.62, z: 0.62}
   _skinColor: {r: 0.32, g: 0.13, b: 0.38, a: 1}

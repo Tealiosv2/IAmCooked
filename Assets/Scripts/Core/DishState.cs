@@ -7,9 +7,10 @@ namespace ImCooked.Core
     public class DishState
     {
         public List<SliceData> PreparedSlices { get; } = new List<SliceData>();
+
+        /// <summary>Slots of the plated dish filled in the Arrange step. Slots not listed show as the model has them.</summary>
         public List<PlacedSlice> PlacedSlices { get; } = new List<PlacedSlice>();
-        public float DishRadius { get; set; } = 1.9f;
-        public float SliceDiameter { get; set; } = 0.6f;
+
         public bool IsCooked { get; set; }
         public ActionQuality CookQuality { get; set; }
     }

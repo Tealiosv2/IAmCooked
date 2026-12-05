@@ -14,11 +14,22 @@ namespace ImCooked.Core
         [SerializeField] private List<MiniGameConfig> _steps = new List<MiniGameConfig>();
         [SerializeField] private RankThresholds _rankThresholds = new RankThresholds();
 
+        [Tooltip("The finished dish as served, shown on the results screen.")]
+        [SerializeField] private GameObject _platedModel;
+
+        [Tooltip("The dish the player assembles in the Arrange step and bakes in the Oven steps. Empty to assemble " +
+                 "the plated model.")]
+        [SerializeField] private GameObject _assemblyModel;
+
         public string RecipeId => _recipeId;
         public string DisplayName => _displayName;
         public int Chapter => _chapter;
         public IReadOnlyList<MiniGameConfig> Steps => _steps;
         public RankThresholds RankThresholds => _rankThresholds;
+        public GameObject PlatedModel => _platedModel;
+
+        /// <summary>The model the Arrange and Oven steps show: the assembly model, or the plated model without one.</summary>
+        public GameObject AssemblyModel => _assemblyModel != null ? _assemblyModel : _platedModel;
 
 #if UNITY_EDITOR
         private void OnValidate()

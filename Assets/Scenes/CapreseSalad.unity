@@ -761,8 +761,8 @@ MonoBehaviour:
   _startAtStep: 0
   _fadeSeconds: 0.35
   _resultsView:
-    _position: {x: 2.2, y: 5.6, z: -4.6}
-    _eulerAngles: {x: 50, y: 0, z: 0}
+    _position: {x: 2.2, y: 4.6, z: -4.9}
+    _eulerAngles: {x: 40, y: 0, z: 0}
     _fieldOfView: 40
 --- !u!4 &1991869845
 Transform:

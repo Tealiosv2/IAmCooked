@@ -16,7 +16,9 @@ namespace ImCooked.MiniGames
         private const float GaugeZ = -0.3f;
         private const float GaugeBottom = 0.3f;
         private const float GaugeHeight = 2.2f;
-        private const float DishScale = 0.38f;
+        // The assembled dish (about 2.3 across with its handles) shrunk to fit through the oven door, handles to the sides.
+        private const float DishScale = 0.62f;
+        private const float DishYaw = 0f;
         private const float DoorOpenDegrees = -85f;
 
         private static readonly Vector3 OvenInside = new Vector3(0f, 0.55f, 0.5f);
@@ -46,7 +48,7 @@ namespace ImCooked.MiniGames
         private Transform _dial;
         private Transform _needle;
         private Renderer _needleRenderer;
-        private DishView _dish;
+        private PlatedDishView _dish;
 
         public bool IsRunning { get; private set; }
         public float CurrentValue { get; private set; }
@@ -60,8 +62,7 @@ namespace ImCooked.MiniGames
             BuildGauge();
 
             var dishPosition = Config.OvenAction == OvenAction.UnloadDish ? OvenInside : SideTableTop;
-            _dish = DishView.CreateFrom(Context.Dish, transform, dishPosition);
-            _dish.transform.localScale = Vector3.one * DishScale;
+            _dish = PlatedDishView.CreateAssembled(Context.Recipe, Context.Dish, transform, dishPosition, DishYaw, DishScale);
 
             _input = gameObject.AddComponent<TimedTapHandler>();
             _input.Tapped += Resolve;
@@ -194,7 +195,7 @@ namespace ImCooked.MiniGames
             StartCoroutine(FlashNeedle(QualityPalette.For(tier.Quality)));
             yield return new WaitForSeconds(0.4f);
 
-            switch (Config.OvenAction)
+            switch (_dish != null ? Config.OvenAction : OvenAction.None)
             {
                 case OvenAction.LoadDish:
                     yield return Tween.RotateTo(_doorHinge, Quaternion.Euler(DoorOpenDegrees, 0f, 0f), 0.35f);

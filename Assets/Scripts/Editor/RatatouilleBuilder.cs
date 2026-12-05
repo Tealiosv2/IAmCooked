@@ -16,11 +16,15 @@ namespace ImCooked.EditorTools
     /// <summary>
     /// One-click setup for the Ratatouille Milestone 1 prototype: ingredient, step and recipe assets with the values
     /// from ratatouille.md, the greybox material, and a playable scene. Existing assets are never overwritten, so
-    /// inspector tweaks survive a rebuild; delete an asset (or the scene) to regenerate it.
+    /// inspector tweaks survive a rebuild; delete an asset (or the scene) to regenerate it. The one exception: an
+    /// ingredient or the recipe with no model set is given its model from Assets/Art.
     /// </summary>
     public static class RatatouilleBuilder
     {
         private const string IngredientsFolder = "Assets/Data/Ingredients";
+        private const string ModelsFolder = "Assets/Art/Ingredients/Models";
+        private const string PlatedModelPath = "Assets/Art/Dishes/Models/RatatouillePlated.fbx";
+        private const string AssemblyModelPath = "Assets/Art/Dishes/Models/RatatouilleTian.fbx";
         private const string RecipeFolder = "Assets/Data/Recipes/Ratatouille";
         private const string MaterialPath = "Assets/Resources/GreyboxLit.mat";
         private const string ScenePath = "Assets/Scenes/Ratatouille.unity";
@@ -56,7 +60,7 @@ namespace ImCooked.EditorTools
                 CreatePickStep(pickLayout),
                 CreateWashStep(ingredients),
                 CreateSliceStep(ingredients),
-                CreateArrangeStep(ingredients),
+                CreateArrangeStep(),
                 CreateOvenTemperatureStep(),
                 CreateOvenTimeStep()
             };
@@ -70,19 +74,21 @@ namespace ImCooked.EditorTools
         private static IngredientDefinition CreateIngredient(string displayName, IngredientShape shape, Vector3 size,
             Color skin, Color flesh, BadTell badTell)
         {
-            var asset = LoadOrCreate<IngredientDefinition>($"{IngredientsFolder}/{displayName.Replace(" ", "")}.asset", out var created);
+            var fileName = displayName.Replace(" ", "");
+            var asset = LoadOrCreate<IngredientDefinition>($"{IngredientsFolder}/{fileName}.asset", out var created);
+            var so = new SerializedObject(asset);
             if (created)
             {
-                var so = new SerializedObject(asset);
                 so.FindProperty("_displayName").stringValue = displayName;
                 so.FindProperty("_shape").enumValueIndex = (int)shape;
                 so.FindProperty("_size").vector3Value = size;
                 so.FindProperty("_skinColor").colorValue = skin;
                 so.FindProperty("_fleshColor").colorValue = flesh;
                 so.FindProperty("_badTell").enumValueIndex = (int)badTell;
-                so.ApplyModifiedPropertiesWithoutUndo();
             }
 
+            FillModel(so.FindProperty("_model"), $"{ModelsFolder}/{fileName}.fbx");
+            so.ApplyModifiedPropertiesWithoutUndo();
             return asset;
         }
 
@@ -136,14 +142,17 @@ namespace ImCooked.EditorTools
             return asset;
         }
 
-        private static MiniGameConfig CreateArrangeStep(IngredientDefinition[] ingredients)
+        private static MiniGameConfig CreateArrangeStep()
         {
             var asset = LoadOrCreate<ArrangeStepConfig>($"{RecipeFolder}/04_Arrange.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Arrange", 0.25f,
-                    "Drag a slice from the tray onto the glowing ring. Fill the spiral from the outside in.");
-                SetReferences(so.FindProperty("_fallbackIngredients"), ingredients);
+                    "Fill the dish: drag each slice onto a see-through slice of the same vegetable.");
+                // The baking dish, handles to the sides, as big as fits beside the tray.
+                so.FindProperty("_dishPosition").vector3Value = new Vector3(-0.3f, 0f, 0.4f);
+                so.FindProperty("_dishYaw").floatValue = 0f;
+                so.FindProperty("_dishScale").floatValue = 2.5f;
                 so.ApplyModifiedPropertiesWithoutUndo();
             }
 
@@ -185,16 +194,18 @@ namespace ImCooked.EditorTools
         private static RecipeDefinition CreateRecipe(List<MiniGameConfig> steps)
         {
             var asset = LoadOrCreate<RecipeDefinition>($"{RecipeFolder}/Ratatouille.asset", out var created);
+            var so = new SerializedObject(asset);
             if (created)
             {
-                var so = new SerializedObject(asset);
                 so.FindProperty("_recipeId").stringValue = "ratatouille";
                 so.FindProperty("_displayName").stringValue = "Ratatouille";
                 so.FindProperty("_chapter").intValue = 1;
                 SetReferences(so.FindProperty("_steps"), steps);
-                so.ApplyModifiedPropertiesWithoutUndo();
             }
 
+            FillModel(so.FindProperty("_platedModel"), PlatedModelPath);
+            FillModel(so.FindProperty("_assemblyModel"), AssemblyModelPath);
+            so.ApplyModifiedPropertiesWithoutUndo();
             return asset;
         }
 
@@ -223,6 +234,15 @@ namespace ImCooked.EditorTools
             tiers.GetArrayElementAtIndex(0).FindPropertyRelative("_maxDeviation").floatValue = perfect;
             tiers.GetArrayElementAtIndex(1).FindPropertyRelative("_maxDeviation").floatValue = good;
             tiers.GetArrayElementAtIndex(2).FindPropertyRelative("_maxDeviation").floatValue = ok;
+        }
+
+        // Only filled in when empty, so a model picked in the inspector is kept.
+        private static void FillModel(SerializedProperty model, string path)
+        {
+            if (model.objectReferenceValue == null)
+            {
+                model.objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            }
         }
 
         private static void SetReferences<T>(SerializedProperty list, IReadOnlyList<T> values) where T : Object
@@ -313,6 +333,10 @@ namespace ImCooked.EditorTools
             var sequencerObject = new SerializedObject(sequencer);
             sequencerObject.FindProperty("_recipe").objectReferenceValue = recipe;
             sequencerObject.FindProperty("_camera").objectReferenceValue = camera;
+
+            // Low enough to show the height of the plated serving, with the baking dish behind it.
+            sequencerObject.FindProperty("_resultsView._position").vector3Value = new Vector3(2.2f, 4.6f, -4.9f);
+            sequencerObject.FindProperty("_resultsView._eulerAngles").vector3Value = new Vector3(40f, 0f, 0f);
             sequencerObject.ApplyModifiedPropertiesWithoutUndo();
 
             var canvasObject = new GameObject("UI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));

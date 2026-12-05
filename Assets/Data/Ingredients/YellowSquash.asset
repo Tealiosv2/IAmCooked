@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: YellowSquash
   m_EditorClassIdentifier: 
   _displayName: Yellow Squash
+  _model: {fileID: 919132149155446097, guid: 10f17a54ef9ea4577b9b56a9ca4443b4, type: 3}
   _shape: 0
   _size: {x: 1.4, y: 0.46, z: 0.46}
   _skinColor: {r: 0.95, g: 0.78, b: 0.18, a: 1}
