@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Click the 8 fresh vegetables. Watch out for bruises, flies and odd
     colors!
   _weight: 0.2
+  _audio: {fileID: 11400000, guid: 574b2b2b3800940ad990513a677d2544, type: 2}
   _spawns:
   - _ingredient: {fileID: 11400000, guid: 2179e8bbae34a42bcbf9f85539f46d41, type: 2}
     _isBad: 0

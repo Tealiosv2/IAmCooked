@@ -25,8 +25,9 @@ namespace ImCooked.EditorTools
             BuilderUtility.EnsureFolder("Assets/Data");
             var map = CreateMap();
             AssetDatabase.SaveAssets();
+            var audio = AudioSetupBuilder.EnsureAssets();
 
-            BuilderUtility.CreateSceneIfMissing(ScenePath, () => PopulateScene(map));
+            BuilderUtility.CreateSceneIfMissing(ScenePath, () => PopulateScene(map, audio));
             BuilderUtility.AddSceneToBuildSettings(ScenePath, true);
             WarnAboutMissingScenes(map);
             BuilderUtility.OpenSceneIfClean(ScenePath);
@@ -84,7 +85,7 @@ namespace ImCooked.EditorTools
             level.FindPropertyRelative("_sceneName").stringValue = sceneName;
         }
 
-        private static void PopulateScene(LevelMapDefinition map)
+        private static void PopulateScene(LevelMapDefinition map, AudioLibrary audio)
         {
             // The map is all UI; the camera only clears the screen behind it.
             var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
@@ -97,6 +98,7 @@ namespace ImCooked.EditorTools
             var screen = BuilderUtility.CreateLayer<LevelSelectScreen>("Level Select", canvas);
             BuilderUtility.CreateLayer<ScreenFader>("Fader", canvas);
             BuilderUtility.CreateEventSystem();
+            AudioSetupBuilder.CreateAudioManager(audio, MusicTrack.Menu);
 
             var screenObject = new SerializedObject(screen);
             screenObject.FindProperty("_map").objectReferenceValue = map;

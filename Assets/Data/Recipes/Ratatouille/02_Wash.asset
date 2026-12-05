@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Drag each vegetable under the running tap and hold it there until
     the bar fills.
   _weight: 0
+  _audio: {fileID: 11400000, guid: 3c85d77ea5b734ff3808f76739b5347d, type: 2}
   _ingredients:
   - {fileID: 11400000, guid: 2179e8bbae34a42bcbf9f85539f46d41, type: 2}
   - {fileID: 11400000, guid: 7d6f417275d8b42069e37c5b0e41e848, type: 2}

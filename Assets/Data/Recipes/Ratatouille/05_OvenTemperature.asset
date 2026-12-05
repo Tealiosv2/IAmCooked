@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: "The oven is heating up. Click when the needle hits the green zone
     (190\xB0C)."
   _weight: 0.125
+  _audio: {fileID: 11400000, guid: b45505e72c513490e9313807ccbaec1c, type: 2}
   _meterLabel: Temperature
   _unitSuffix: "\xB0C"
   _startValue: 100

@@ -15,6 +15,7 @@ MonoBehaviour:
   _displayName: Wash
   _instructions: Drag each ingredient under the tap
   _weight: 0
+  _audio: {fileID: 11400000, guid: 3c85d77ea5b734ff3808f76739b5347d, type: 2}
   _ingredients:
   - {fileID: 11400000, guid: 91450d3adadf646c1b09cd62b36b5192, type: 2}
   - {fileID: 11400000, guid: 9559f21edde09414db206d42562d5d9e, type: 2}

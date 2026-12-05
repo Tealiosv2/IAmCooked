@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Drag each slice onto a see-through slice of the same kind to finish
     the plate.
   _weight: 0.3
+  _audio: {fileID: 11400000, guid: b70dab72e9d914cd79c2bcb252895ba6, type: 2}
   _dishPosition: {x: -0.7, y: 0, z: 0.6}
   _dishYaw: -90
   _dishScale: 2.3

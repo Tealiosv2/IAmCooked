@@ -62,7 +62,8 @@ namespace ImCooked.EditorTools
 
             var recipe = CreateRecipe(steps);
             AssetDatabase.SaveAssets();
-            BuildScene(recipe);
+            var audio = AudioSetupBuilder.EnsureAssets();
+            BuildScene(recipe, audio);
             Debug.Log($"Ratatouille prototype ready. Open {ScenePath} and press Play.", recipe);
         }
 
@@ -272,14 +273,14 @@ namespace ImCooked.EditorTools
             AssetDatabase.CreateAsset(material, MaterialPath);
         }
 
-        private static void BuildScene(RecipeDefinition recipe)
+        private static void BuildScene(RecipeDefinition recipe, AudioLibrary audio)
         {
-            BuilderUtility.CreateSceneIfMissing(ScenePath, () => PopulateScene(recipe));
+            BuilderUtility.CreateSceneIfMissing(ScenePath, () => PopulateScene(recipe, audio));
             BuilderUtility.AddSceneToBuildSettings(ScenePath, false);
             BuilderUtility.OpenSceneIfClean(ScenePath);
         }
 
-        private static void PopulateScene(RecipeDefinition recipe)
+        private static void PopulateScene(RecipeDefinition recipe, AudioLibrary audio)
         {
             var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             var camera = cameraObject.GetComponent<Camera>();
@@ -306,6 +307,7 @@ namespace ImCooked.EditorTools
             sequencerObject.FindProperty("_resultsView._position").vector3Value = new Vector3(2.2f, 4.6f, -4.9f);
             sequencerObject.FindProperty("_resultsView._eulerAngles").vector3Value = new Vector3(40f, 0f, 0f);
             sequencerObject.ApplyModifiedPropertiesWithoutUndo();
+            AudioSetupBuilder.CreateAudioManager(audio, MusicTrack.Cooking);
 
             var canvas = BuilderUtility.CreateCanvas();
 

@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Click the 8 fresh tomatoes and basil. Skip the ones with flies and
     yellow spots!
   _weight: 0.3
+  _audio: {fileID: 11400000, guid: 574b2b2b3800940ad990513a677d2544, type: 2}
   _spawns:
   - _ingredient: {fileID: 11400000, guid: 9559f21edde09414db206d42562d5d9e, type: 2}
     _isBad: 0
