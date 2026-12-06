@@ -109,8 +109,14 @@ namespace ImCooked.Scoring
             var rank = recipe.RankThresholds.Evaluate(total);
             LastScore = new RecipeScore(recipe.DisplayName, _stepScores.ToArray(), total, rank);
 
-            // Saved before the event goes out, so the level map is up to date whenever a listener leaves for it.
-            ProgressStore.RecordBest(recipe.RecipeId, total, rank);
+            // The auto-save (GDD 16.3), written before the event goes out so the level map is up to date whenever a
+            // listener leaves for it.
+            if (!string.IsNullOrEmpty(recipe.RecipeId))
+            {
+                SaveService.Current.GetOrAdd(recipe.RecipeId).Record(total, rank);
+                SaveService.Save();
+            }
+
             GameEvents.RaiseScoreCalculated(LastScore);
         }
     }

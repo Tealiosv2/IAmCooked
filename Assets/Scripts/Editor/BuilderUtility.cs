@@ -58,6 +58,53 @@ namespace ImCooked.EditorTools
             EditorSceneManager.CloseScene(scene, true);
         }
 
+        /// <summary>
+        /// Opens a scene (additively, unless it is open already), lets <paramref name="edit"/> change it, and saves it
+        /// when the edit returns true. A scene open with unsaved changes is skipped, because saving the edit would save
+        /// someone's half-done work too.
+        /// </summary>
+        public static void EditScene(string path, Func<Scene, bool> edit)
+        {
+            var scene = SceneManager.GetSceneByPath(path);
+            var wasLoaded = scene.isLoaded;
+            if (wasLoaded && scene.isDirty)
+            {
+                Debug.LogWarning($"Skipped {path}: it has unsaved changes. Save it and run the menu item again.");
+                return;
+            }
+
+            if (!wasLoaded)
+            {
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            }
+
+            if (edit(scene))
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+
+            if (!wasLoaded)
+            {
+                EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        /// <summary>The first <typeparamref name="T"/> in the scene, inactive objects included, or null.</summary>
+        public static T FindInScene<T>(Scene scene) where T : Component
+        {
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var found = root.GetComponentInChildren<T>(true);
+                if (found != null)
+                {
+                    return found;
+                }
+            }
+
+            return null;
+        }
+
         /// <summary>Opens the scene, unless the open one has unsaved changes.</summary>
         public static void OpenSceneIfClean(string path)
         {

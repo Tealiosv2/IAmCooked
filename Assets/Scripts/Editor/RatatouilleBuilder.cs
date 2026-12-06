@@ -311,11 +311,13 @@ namespace ImCooked.EditorTools
 
             var canvas = BuilderUtility.CreateCanvas();
 
-            // Sibling order is draw order: the fader must stay last so it covers everything.
+            // Sibling order is draw order: the fader covers the game's UI, and only the pause menu goes over it, so
+            // Escape during a fade to black still shows the menu.
             BuilderUtility.CreateLayer<HudView>("HUD", canvas);
             BuilderUtility.CreateLayer<ScorePopupView>("Popups", canvas);
             BuilderUtility.CreateLayer<ResultsScreen>("Results", canvas);
             BuilderUtility.CreateLayer<ScreenFader>("Fader", canvas);
+            PauseMenuBuilder.AddPauseLayer(canvas);
 
             BuilderUtility.CreateEventSystem();
         }

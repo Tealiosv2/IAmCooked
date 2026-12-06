@@ -8,7 +8,8 @@ namespace ImCooked.Core
     /// <summary>
     /// Plays the game's sound by listening to <see cref="GameEvents"/>; no gameplay system calls it. Shared cues come
     /// from the <see cref="AudioLibrary"/>, mini-game cues from the current step's <see cref="StepAudioProfile"/>. A cue
-    /// with no clips is skipped, so the game runs with whatever subset of sounds has been assigned.
+    /// with no clips is skipped, so the game runs with whatever subset of sounds has been assigned. The player's volume
+    /// options scale everything: Master on the listener, and Music, SFX and Ambient on their own sources.
     /// </summary>
     public class AudioManager : MonoBehaviour
     {
@@ -39,6 +40,11 @@ namespace ImCooked.Core
         private Coroutine _musicFade;
         private StepAudioProfile _step;
 
+        private static GameOptions Options => SaveService.Current.Options;
+
+        // The music's level at the player's Music volume.
+        private float MusicLevel => _musicVolume * Options.GetGain(VolumeChannel.Music);
+
         private void Awake()
         {
             _sfx = new AudioSource[_voices];
@@ -49,6 +55,7 @@ namespace ImCooked.Core
 
             _ambienceSource = CreateSource(_sfxOutput, true, 64);
             _musicSource = CreateSource(_musicOutput, true, 0);
+            AudioListener.volume = Options.GetGain(VolumeChannel.Master);
         }
 
         private void OnEnable()
@@ -59,6 +66,7 @@ namespace ImCooked.Core
             GameEvents.OnActionComplete += HandleActionComplete;
             GameEvents.OnStepComplete += HandleStepComplete;
             GameEvents.OnScoreCalculated += HandleScoreCalculated;
+            GameEvents.OnOptionsChanged += ApplyOptions;
         }
 
         private void OnDisable()
@@ -69,6 +77,7 @@ namespace ImCooked.Core
             GameEvents.OnActionComplete -= HandleActionComplete;
             GameEvents.OnStepComplete -= HandleStepComplete;
             GameEvents.OnScoreCalculated -= HandleScoreCalculated;
+            GameEvents.OnOptionsChanged -= ApplyOptions;
         }
 
         private void Start()
@@ -83,7 +92,7 @@ namespace ImCooked.Core
             if (music != null)
             {
                 _musicSource.clip = music;
-                _musicSource.volume = _musicVolume;
+                _musicSource.volume = MusicLevel;
                 _musicSource.Play();
             }
         }
@@ -95,7 +104,7 @@ namespace ImCooked.Core
             StopAmbience(0f);
             if (_musicSource.isPlaying)
             {
-                RestartFade(ref _musicFade, Fade(_musicSource, _musicVolume, DuckFadeSeconds, false));
+                RestartFade(ref _musicFade, Fade(_musicSource, MusicLevel, DuckFadeSeconds, false));
             }
         }
 
@@ -170,7 +179,7 @@ namespace ImCooked.Core
             var source = _sfx[_nextVoice];
             _nextVoice = (_nextVoice + 1) % _sfx.Length;
             source.clip = clip;
-            source.volume = cue.Volume;
+            source.volume = cue.Volume * Options.GetGain(VolumeChannel.Sfx);
             source.pitch = cue.RandomPitch();
             source.Play();
             return clip.length / Mathf.Max(0.01f, source.pitch);
@@ -192,7 +201,7 @@ namespace ImCooked.Core
                 _ambienceSource.Play();
             }
 
-            RestartFade(ref _ambienceFade, Fade(_ambienceSource, profile.AmbienceVolume, _ambienceFadeSeconds, false));
+            RestartFade(ref _ambienceFade, Fade(_ambienceSource, AmbienceLevel(profile), _ambienceFadeSeconds, false));
         }
 
         private void StopAmbience(float seconds)
@@ -207,9 +216,32 @@ namespace ImCooked.Core
 
         private IEnumerator DuckMusic(float seconds)
         {
-            yield return Fade(_musicSource, _musicVolume * _musicDuck, DuckFadeSeconds, false);
+            yield return Fade(_musicSource, MusicLevel * _musicDuck, DuckFadeSeconds, false);
             yield return new WaitForSecondsRealtime(seconds);
-            yield return Fade(_musicSource, _musicVolume, UnduckFadeSeconds, false);
+            yield return Fade(_musicSource, MusicLevel, UnduckFadeSeconds, false);
+        }
+
+        // A slider takes effect while it moves: the master on the listener, the music and the step's loop snapped to
+        // their new levels. Sound effects pick up the SFX volume from their next sound.
+        private void ApplyOptions()
+        {
+            AudioListener.volume = Options.GetGain(VolumeChannel.Master);
+            if (_musicSource.isPlaying)
+            {
+                StopFade(ref _musicFade);
+                _musicSource.volume = MusicLevel;
+            }
+
+            if (_step != null && _step.Ambience != null && _ambienceSource.isPlaying)
+            {
+                StopFade(ref _ambienceFade);
+                _ambienceSource.volume = AmbienceLevel(_step);
+            }
+        }
+
+        private static float AmbienceLevel(StepAudioProfile profile)
+        {
+            return profile.AmbienceVolume * Options.GetGain(VolumeChannel.Ambient);
         }
 
         private void RestartFade(ref Coroutine running, IEnumerator fade)
@@ -220,6 +252,15 @@ namespace ImCooked.Core
             }
 
             running = StartCoroutine(fade);
+        }
+
+        private void StopFade(ref Coroutine running)
+        {
+            if (running != null)
+            {
+                StopCoroutine(running);
+                running = null;
+            }
         }
 
         // Unscaled time, so fades still finish if the game is ever paused with timeScale.

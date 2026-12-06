@@ -110,6 +110,19 @@ namespace ImCooked.UI
             return button;
         }
 
+        /// <summary>A rounded button with a big outlined label, like the menu cards' main buttons.</summary>
+        public static Button CreateRoundedButton(string name, Transform parent, string label, Color color, int fontSize = 36)
+        {
+            var button = CreateButton(name, parent, label, color);
+            var image = (Image)button.targetGraphic;
+            image.sprite = ProceduralSprites.RoundedRect;
+            image.type = Image.Type.Sliced;
+            var text = button.GetComponentInChildren<Text>();
+            text.fontSize = fontSize;
+            AddOutline(text);
+            return button;
+        }
+
         public static void AddOutline(Graphic graphic)
         {
             var outline = graphic.gameObject.AddComponent<Outline>();

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using ImCooked.Core;
-using ImCooked.Scoring;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -12,7 +11,7 @@ namespace ImCooked.UI
     /// The level map: a scrolling tablecloth with the recipes as numbered stops along a winding striped path, first
     /// level at the bottom, grouped under chapter banners. Cleared levels show their best rank as stars (Bronze one,
     /// Silver two, Gold three) and a chef's hat marks the level the player is up to. Clicking a level opens its card;
-    /// Cook fades out and loads the level's scene.
+    /// Cook fades out and loads the level's scene. The Options button opens the options menu over the map.
     /// </summary>
     public class LevelSelectScreen : MonoBehaviour
     {
@@ -52,6 +51,7 @@ namespace ImCooked.UI
         private ScrollRect _scroll;
         private RectTransform _content;
         private LevelPopup _popup;
+        private OptionsScreen _options;
         private Text _starCount;
         private Texture2D _gingham;
         private bool _loading;
@@ -67,6 +67,11 @@ namespace ImCooked.UI
             UiFactory.Stretch(popupLayer);
             _popup = popupLayer.gameObject.AddComponent<LevelPopup>();
             _popup.PlayRequested += Play;
+
+            var optionsLayer = UiFactory.CreateRect("Options Layer", transform);
+            UiFactory.Stretch(optionsLayer);
+            _options = optionsLayer.gameObject.AddComponent<OptionsScreen>();
+            _options.CookbookReset += BuildMap;
         }
 
         private void Start()
@@ -170,6 +175,23 @@ namespace ImCooked.UI
             UiFactory.Stretch(_starCount.rectTransform);
             _starCount.rectTransform.offsetMin = new Vector2(84f, 0f);
 
+            var options = UiFactory.CreateButton("Options", transform, "Options", CreamColor);
+            var face = (Image)options.targetGraphic;
+            face.sprite = ProceduralSprites.RoundedRect;
+            face.type = Image.Type.Sliced;
+            UiFactory.Place((RectTransform)options.transform, new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(48f, -332f), new Vector2(250f, 76f));
+            var gear = UiFactory.CreateSprite("Icon", options.transform, ProceduralSprites.Gear, InkColor, Vector2.zero,
+                Vector2.zero);
+            UiFactory.Place(gear.rectTransform, new Vector2(0f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(42f, 0f),
+                new Vector2(56f, 56f));
+            var label = options.GetComponentInChildren<Text>();
+            label.color = InkColor;
+            label.fontSize = 36;
+            label.alignment = TextAnchor.MiddleLeft;
+            label.rectTransform.offsetMin = new Vector2(84f, 0f);
+            options.onClick.AddListener(OpenOptions);
+
             var hint = UiFactory.CreateText("Hint", transform, 24, TextAnchor.LowerLeft, new Color(1f, 0.95f, 0.84f, 0.75f));
             UiFactory.Place(hint.rectTransform, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(48f, 40f),
                 new Vector2(380f, 90f));
@@ -185,6 +207,12 @@ namespace ImCooked.UI
 
             var slots = LevelProgression.BuildSlots(_map, _unlockAll);
             var current = LevelProgression.FindCurrent(slots);
+
+            // The save lists what's open (GDD 16.3); not while the debug switch opens everything.
+            if (!_unlockAll && LevelProgression.RecordUnlocks(slots, SaveService.Current))
+            {
+                SaveService.Save();
+            }
 
             // Levels zigzag upwards; a chapter's banner sits in a gap below its first level.
             var positions = new List<Vector2>(slots.Count);
@@ -370,6 +398,14 @@ namespace ImCooked.UI
                 scrollable > 0f ? Mathf.Clamp01((contentY - viewportHeight * 0.5f) / scrollable) : 0f;
         }
 
+        private void OpenOptions()
+        {
+            if (!_loading)
+            {
+                _options.Show();
+            }
+        }
+
         private void Play(LevelSlot slot)
         {
             if (_loading || !slot.CanPlay)
@@ -396,26 +432,12 @@ namespace ImCooked.UI
             SceneManager.LoadScene(scene);
         }
 
+        // The same as Options > Reset Cookbook: ranks and unlocks go, the options stay.
         [ContextMenu("Clear Saved Progress")]
         private void ClearSavedProgress()
         {
-            if (_map == null)
-            {
-                return;
-            }
-
-            foreach (var chapter in _map.Chapters)
-            {
-                foreach (var entry in chapter.Levels)
-                {
-                    if (entry.Recipe != null)
-                    {
-                        ProgressStore.Clear(entry.Recipe.RecipeId);
-                    }
-                }
-            }
-
-            if (Application.isPlaying && _content != null)
+            SaveService.ResetProgress();
+            if (Application.isPlaying && _map != null && _content != null)
             {
                 BuildMap();
             }

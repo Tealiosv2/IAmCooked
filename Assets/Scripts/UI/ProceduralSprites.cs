@@ -15,6 +15,7 @@ namespace ImCooked.UI
         private static Sprite _roundedRect;
         private static Sprite _star;
         private static Sprite _chefHat;
+        private static Sprite _gear;
 
         public static Sprite Circle
         {
@@ -68,6 +69,20 @@ namespace ImCooked.UI
                 }
 
                 return _chefHat;
+            }
+        }
+
+        /// <summary>An eight-toothed cog with a hole in the middle, for settings buttons.</summary>
+        public static Sprite Gear
+        {
+            get
+            {
+                if (_gear == null)
+                {
+                    _gear = Rasterize("Gear", 96, GearShape, null, 0f, 0f);
+                }
+
+                return _gear;
             }
         }
 
@@ -149,6 +164,18 @@ namespace ImCooked.UI
             var pleats = Mathf.Min(Segment(p, new Vector2(-0.07f, -0.15f), new Vector2(-0.09f, 0.03f)),
                 Segment(p, new Vector2(0.07f, -0.15f), new Vector2(0.09f, 0.03f)));
             return Mathf.Min(seam, pleats) - 0.012f;
+        }
+
+        private static float GearShape(Vector2 p)
+        {
+            const int teeth = 8;
+            const float sector = Mathf.PI * 2f / teeth;
+
+            // Folded into one tooth's sector, so a single box draws every tooth.
+            var angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) + sector * 0.5f, sector) - sector * 0.5f;
+            var folded = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * p.magnitude;
+            var wheel = Mathf.Min(p.magnitude - 0.3f, RoundedBox(folded - new Vector2(0.34f, 0f), new Vector2(0.09f, 0.07f), 0.025f));
+            return Mathf.Max(wheel, 0.12f - p.magnitude);
         }
 
         private static float CircleDistance(Vector2 p, Vector2 center, float radius)

@@ -8,14 +8,20 @@ namespace ImCooked.Core
     {
         private const float RaycastDistance = 200f;
 
-        public static bool WasPressedThisFrame => Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
-        public static bool IsPressed => Pointer.current != null && Pointer.current.press.isPressed;
-        public static bool WasReleasedThisFrame => Pointer.current != null && Pointer.current.press.wasReleasedThisFrame;
+        /// <summary>
+        /// True while a menu (pause, options) covers play. The pointer then reads as absent and never pressed, so a
+        /// click on the menu is never a pick, a cut or an oven tap.
+        /// </summary>
+        public static bool Suppressed { get; set; }
+
+        public static bool WasPressedThisFrame => !Suppressed && Pointer.current != null && Pointer.current.press.wasPressedThisFrame;
+        public static bool IsPressed => !Suppressed && Pointer.current != null && Pointer.current.press.isPressed;
+        public static bool WasReleasedThisFrame => !Suppressed && Pointer.current != null && Pointer.current.press.wasReleasedThisFrame;
 
         public static bool TryGetPosition(out Vector2 position)
         {
             var pointer = Pointer.current;
-            if (pointer == null)
+            if (pointer == null || Suppressed)
             {
                 position = default;
                 return false;
@@ -44,6 +50,12 @@ namespace ImCooked.Core
         {
             var ray = camera.ScreenPointToRay(screenPosition);
             return Physics.Raycast(ray, out hit, RaycastDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetState()
+        {
+            Suppressed = false;
         }
     }
 }
