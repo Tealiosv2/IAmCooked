@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85850c2bebc334bd1b534238e2a46739, type: 3}
+  m_Name: LevelMap
+  m_EditorClassIdentifier: 
+  _chapters:
+  - _title: Garden Fresh
+    _color: {r: 0.89, g: 0.27, b: 0.22, a: 1}
+    _levels:
+    - _recipe: {fileID: 11400000, guid: 89ef94b1b51aa4791a7e85ecb160fb7c, type: 2}
+      _sceneName: CapreseSalad
+    - _recipe: {fileID: 11400000, guid: a18c52373e01343ab8b6dd68c672aca8, type: 2}
+      _sceneName: Ratatouille
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 
+  - _title: Coming Soon
+    _color: {r: 0.36, g: 0.64, b: 0.27, a: 1}
+    _levels:
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 
+    - _recipe: {fileID: 0}
+      _sceneName: 

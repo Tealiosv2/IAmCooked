@@ -4,12 +4,7 @@ using ImCooked.MiniGames;
 using ImCooked.Scoring;
 using ImCooked.UI;
 using UnityEditor;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace ImCooked.EditorTools
 {
@@ -32,9 +27,9 @@ namespace ImCooked.EditorTools
         [MenuItem("I Am Cooked/Build Ratatouille Prototype")]
         public static void Build()
         {
-            EnsureFolder(IngredientsFolder);
-            EnsureFolder(RecipeFolder);
-            EnsureFolder("Assets/Resources");
+            BuilderUtility.EnsureFolder(IngredientsFolder);
+            BuilderUtility.EnsureFolder(RecipeFolder);
+            BuilderUtility.EnsureFolder("Assets/Resources");
             CreateGreyboxMaterial();
 
             var zucchini = CreateIngredient("Zucchini", IngredientShape.Long, new Vector3(1.6f, 0.42f, 0.42f),
@@ -67,7 +62,8 @@ namespace ImCooked.EditorTools
 
             var recipe = CreateRecipe(steps);
             AssetDatabase.SaveAssets();
-            BuildScene(recipe);
+            var audio = AudioSetupBuilder.EnsureAssets();
+            BuildScene(recipe, audio);
             Debug.Log($"Ratatouille prototype ready. Open {ScenePath} and press Play.", recipe);
         }
 
@@ -75,7 +71,7 @@ namespace ImCooked.EditorTools
             Color skin, Color flesh, BadTell badTell)
         {
             var fileName = displayName.Replace(" ", "");
-            var asset = LoadOrCreate<IngredientDefinition>($"{IngredientsFolder}/{fileName}.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<IngredientDefinition>($"{IngredientsFolder}/{fileName}.asset", out var created);
             var so = new SerializedObject(asset);
             if (created)
             {
@@ -94,7 +90,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreatePickStep((IngredientDefinition ingredient, bool isBad)[] layout)
         {
-            var asset = LoadOrCreate<TapSelectStepConfig>($"{RecipeFolder}/01_Pick.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<TapSelectStepConfig>($"{RecipeFolder}/01_Pick.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Pick", 0.2f,
@@ -116,7 +112,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreateWashStep(IngredientDefinition[] ingredients)
         {
-            var asset = LoadOrCreate<WashStepConfig>($"{RecipeFolder}/02_Wash.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<WashStepConfig>($"{RecipeFolder}/02_Wash.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Wash", 0f,
@@ -130,7 +126,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreateSliceStep(IngredientDefinition[] ingredients)
         {
-            var asset = LoadOrCreate<SliceStepConfig>($"{RecipeFolder}/03_Slice.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<SliceStepConfig>($"{RecipeFolder}/03_Slice.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Slice", 0.3f,
@@ -144,7 +140,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreateArrangeStep()
         {
-            var asset = LoadOrCreate<ArrangeStepConfig>($"{RecipeFolder}/04_Arrange.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<ArrangeStepConfig>($"{RecipeFolder}/04_Arrange.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Arrange", 0.25f,
@@ -161,7 +157,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreateOvenTemperatureStep()
         {
-            var asset = LoadOrCreate<TimedTapStepConfig>($"{RecipeFolder}/05_OvenTemperature.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<TimedTapStepConfig>($"{RecipeFolder}/05_OvenTemperature.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Oven: Temp", 0.125f,
@@ -177,7 +173,7 @@ namespace ImCooked.EditorTools
 
         private static MiniGameConfig CreateOvenTimeStep()
         {
-            var asset = LoadOrCreate<TimedTapStepConfig>($"{RecipeFolder}/06_OvenTime.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<TimedTapStepConfig>($"{RecipeFolder}/06_OvenTime.asset", out var created);
             if (created)
             {
                 var so = StepObject(asset, "Oven: Time", 0.125f,
@@ -193,7 +189,7 @@ namespace ImCooked.EditorTools
 
         private static RecipeDefinition CreateRecipe(List<MiniGameConfig> steps)
         {
-            var asset = LoadOrCreate<RecipeDefinition>($"{RecipeFolder}/Ratatouille.asset", out var created);
+            var asset = BuilderUtility.LoadOrCreate<RecipeDefinition>($"{RecipeFolder}/Ratatouille.asset", out var created);
             var so = new SerializedObject(asset);
             if (created)
             {
@@ -254,19 +250,6 @@ namespace ImCooked.EditorTools
             }
         }
 
-        private static T LoadOrCreate<T>(string path, out bool created) where T : ScriptableObject
-        {
-            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
-            created = asset == null;
-            if (created)
-            {
-                asset = ScriptableObject.CreateInstance<T>();
-                AssetDatabase.CreateAsset(asset, path);
-            }
-
-            return asset;
-        }
-
         private static void CreateGreyboxMaterial()
         {
             if (AssetDatabase.LoadAssetAtPath<Material>(MaterialPath) != null)
@@ -290,28 +273,14 @@ namespace ImCooked.EditorTools
             AssetDatabase.CreateAsset(material, MaterialPath);
         }
 
-        private static void BuildScene(RecipeDefinition recipe)
+        private static void BuildScene(RecipeDefinition recipe, AudioLibrary audio)
         {
-            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath) == null)
-            {
-                // Built additively so whatever scene is open (and any unsaved changes in it) is left alone.
-                var previous = SceneManager.GetActiveScene();
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-                SceneManager.SetActiveScene(scene);
-                PopulateScene(recipe);
-                EditorSceneManager.SaveScene(scene, ScenePath);
-                SceneManager.SetActiveScene(previous);
-                EditorSceneManager.CloseScene(scene, true);
-            }
-
-            AddSceneToBuildSettings();
-            if (!SceneManager.GetActiveScene().isDirty)
-            {
-                EditorSceneManager.OpenScene(ScenePath);
-            }
+            BuilderUtility.CreateSceneIfMissing(ScenePath, () => PopulateScene(recipe, audio));
+            BuilderUtility.AddSceneToBuildSettings(ScenePath, false);
+            BuilderUtility.OpenSceneIfClean(ScenePath);
         }
 
-        private static void PopulateScene(RecipeDefinition recipe)
+        private static void PopulateScene(RecipeDefinition recipe, AudioLibrary audio)
         {
             var cameraObject = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener)) { tag = "MainCamera" };
             var camera = cameraObject.GetComponent<Camera>();
@@ -338,58 +307,19 @@ namespace ImCooked.EditorTools
             sequencerObject.FindProperty("_resultsView._position").vector3Value = new Vector3(2.2f, 4.6f, -4.9f);
             sequencerObject.FindProperty("_resultsView._eulerAngles").vector3Value = new Vector3(40f, 0f, 0f);
             sequencerObject.ApplyModifiedPropertiesWithoutUndo();
+            AudioSetupBuilder.CreateAudioManager(audio, MusicTrack.Cooking);
 
-            var canvasObject = new GameObject("UI", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var canvas = canvasObject.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 10;
-            var scaler = canvasObject.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
+            var canvas = BuilderUtility.CreateCanvas();
 
-            // Sibling order is draw order: the fader must stay last so it covers everything.
-            CreateLayer<HudView>("HUD", canvasObject.transform);
-            CreateLayer<ScorePopupView>("Popups", canvasObject.transform);
-            CreateLayer<ResultsScreen>("Results", canvasObject.transform);
-            CreateLayer<ScreenFader>("Fader", canvasObject.transform);
+            // Sibling order is draw order: the fader covers the game's UI, and only the pause menu goes over it, so
+            // Escape during a fade to black still shows the menu.
+            BuilderUtility.CreateLayer<HudView>("HUD", canvas);
+            BuilderUtility.CreateLayer<ScorePopupView>("Popups", canvas);
+            BuilderUtility.CreateLayer<ResultsScreen>("Results", canvas);
+            BuilderUtility.CreateLayer<ScreenFader>("Fader", canvas);
+            PauseMenuBuilder.AddPauseLayer(canvas);
 
-            new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-        }
-
-        private static void CreateLayer<T>(string layerName, Transform canvas) where T : Component
-        {
-            var rect = new GameObject(layerName, typeof(RectTransform)).GetComponent<RectTransform>();
-            rect.SetParent(canvas, false);
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-            rect.gameObject.AddComponent<T>();
-        }
-
-        private static void AddSceneToBuildSettings()
-        {
-            var scenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-            if (scenes.Exists(s => s.path == ScenePath))
-            {
-                return;
-            }
-
-            scenes.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
-            EditorBuildSettings.scenes = scenes.ToArray();
-        }
-
-        private static void EnsureFolder(string path)
-        {
-            if (AssetDatabase.IsValidFolder(path))
-            {
-                return;
-            }
-
-            var slash = path.LastIndexOf('/');
-            EnsureFolder(path.Substring(0, slash));
-            AssetDatabase.CreateFolder(path.Substring(0, slash), path.Substring(slash + 1));
+            BuilderUtility.CreateEventSystem();
         }
     }
 }

@@ -15,9 +15,13 @@ namespace ImCooked.Core
         [Tooltip("Share of the recipe total. Weights across a recipe should sum to 1.")]
         [SerializeField, Min(0f)] private float _weight = 0.2f;
 
+        [Tooltip("Sounds for this kind of mini-game. Empty plays only the shared sounds from the AudioLibrary.")]
+        [SerializeField] private StepAudioProfile _audio;
+
         public string DisplayName => _displayName;
         public string Instructions => _instructions;
         public float Weight => _weight;
+        public StepAudioProfile Audio => _audio;
 
         public abstract StepScoreMode ScoreMode { get; }
         public abstract CameraView CameraView { get; }

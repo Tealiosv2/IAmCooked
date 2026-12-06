@@ -11,8 +11,11 @@ namespace ImCooked.UI
     {
         private const float RowHeight = 46f;
 
-        [Tooltip("Scene loaded by Back to Menu. Until a recipe-select menu exists, the button restarts the recipe.")]
-        [SerializeField] private string _menuSceneName = "";
+        private const string DefaultMenuScene = "LevelSelect";
+
+        [Tooltip("Scene loaded by Back to Menu; empty means " + DefaultMenuScene + ". If the scene is not in the " +
+                 "build settings, the button restarts the recipe.")]
+        [SerializeField] private string _menuSceneName = DefaultMenuScene;
 
         private GameObject _panel;
         private Text _title;
@@ -122,13 +125,15 @@ namespace ImCooked.UI
 
         private void HandleMenu()
         {
-            if (!string.IsNullOrEmpty(_menuSceneName) && Application.CanStreamedLevelBeLoaded(_menuSceneName))
+            var menuScene = string.IsNullOrEmpty(_menuSceneName) ? DefaultMenuScene : _menuSceneName;
+            if (Application.CanStreamedLevelBeLoaded(menuScene))
             {
-                SceneManager.LoadScene(_menuSceneName);
+                SceneManager.LoadScene(menuScene);
                 return;
             }
 
-            Debug.Log("ResultsScreen: no recipe-select menu yet (out of Milestone 1 scope), restarting the recipe.");
+            Debug.Log($"ResultsScreen: menu scene '{menuScene}' is not in the build settings " +
+                      "(I Am Cooked > Build Level Select adds it), restarting the recipe.");
             GameEvents.RaiseRestartRequested();
         }
 

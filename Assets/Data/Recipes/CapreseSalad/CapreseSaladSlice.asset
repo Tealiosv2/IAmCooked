@@ -15,6 +15,7 @@ MonoBehaviour:
   _displayName: Slice
   _instructions: Slice across the guide lines
   _weight: 0.4
+  _audio: {fileID: 11400000, guid: 1554e70d651f3415cb9e75ae5a065286, type: 2}
   _ingredients:
   - {fileID: 11400000, guid: e6587bd6bce214366a59154892ea4495, type: 2}
   - {fileID: 11400000, guid: 9559f21edde09414db206d42562d5d9e, type: 2}

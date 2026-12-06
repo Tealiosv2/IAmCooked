@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8663301e9039b4576a811723a725857a, type: 3}
+  m_Name: OvenAudio
+  m_EditorClassIdentifier: 
+  _actionStart:
+    _clips:
+    - {fileID: 8300000, guid: 1fba517ecb0543f082cc575818f36eeb, type: 3}
+    _volume: 0.8
+    _pitchVariance: 0
+  _actionComplete:
+    _clips:
+    - {fileID: 8300000, guid: ba66cea2fc134dd784f989fc387e9822, type: 3}
+    _volume: 0.8
+    _pitchVariance: 0
+  _ambience: {fileID: 8300000, guid: c79ca8639f1d47029535a97b72f556d6, type: 3}
+  _ambienceVolume: 0.3

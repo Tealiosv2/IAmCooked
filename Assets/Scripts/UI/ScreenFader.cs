@@ -48,7 +48,8 @@ namespace ImCooked.UI
         private IEnumerator FadeRoutine(float alpha, float seconds)
         {
             var from = _image.color.a;
-            for (var t = 0f; t < seconds; t += Time.deltaTime)
+            // Unscaled, so the fade out of a paused recipe (Quit to Cookbook) still runs.
+            for (var t = 0f; t < seconds; t += Time.unscaledDeltaTime)
             {
                 SetAlpha(Mathf.Lerp(from, alpha, t / seconds));
                 yield return null;

@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Click and swipe across the vegetable along the yellow guide line.
     3 cuts each.
   _weight: 0.3
+  _audio: {fileID: 11400000, guid: 1554e70d651f3415cb9e75ae5a065286, type: 2}
   _ingredients:
   - {fileID: 11400000, guid: 2179e8bbae34a42bcbf9f85539f46d41, type: 2}
   - {fileID: 11400000, guid: 7d6f417275d8b42069e37c5b0e41e848, type: 2}

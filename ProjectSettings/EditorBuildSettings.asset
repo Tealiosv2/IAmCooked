@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/LevelSelect.unity
+    guid: 4769ac2cc0604482a82f845a4432d25c
+  - enabled: 1
     path: Assets/Scenes/Ratatouille.unity
     guid: b998454b21483408088e6719678940fb
   - enabled: 1

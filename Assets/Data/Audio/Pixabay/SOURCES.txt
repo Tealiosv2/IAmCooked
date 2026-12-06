@@ -1,0 +1,32 @@
+Sounds from Pixabay, downloaded 2026-12-05. All are "Free for use under the Pixabay Content License"
+(https://pixabay.com/service/license-summary/): commercial use allowed, no attribution required,
+not to be redistributed or sold as standalone files.
+
+File                                  Author             Pixabay page
+Pick/happy-pop-2.mp3                  floraphonic        https://pixabay.com/sound-effects/film-special-effects-happy-pop-2-185287/
+Pick/pop.mp3                          DRAGON-STUDIO      https://pixabay.com/sound-effects/film-special-effects-pop-402323/
+Wash/tap-water-kitchen.mp3            SoundReality       https://pixabay.com/sound-effects/household-tap-water-kitchen-450989/
+Wash/squeaky-glass.mp3                AppleHillStudios   https://pixabay.com/sound-effects/film-special-effects-squeaky-glass-1-543563/
+Slice/swipe-whoosh.mp3                floraphonic        https://pixabay.com/sound-effects/film-special-effects-movement-swipe-whoosh-3-186577/
+Slice/chop-1.mp3                      floraphonic        https://pixabay.com/sound-effects/film-special-effects-knife-and-cutting-board-foley-1-184690/
+Slice/chop-2.mp3                      floraphonic        https://pixabay.com/sound-effects/people-knife-and-cutting-board-foley-2-184691/
+Slice/chop-3.mp3                      floraphonic        https://pixabay.com/sound-effects/film-special-effects-knife-and-cutting-board-foley-3-184692/
+Slice/chop-5.mp3                      floraphonic        https://pixabay.com/sound-effects/film-special-effects-knife-and-cutting-board-foley-5-185143/
+Arrange/plate-put-down.mp3            freesound_community https://pixabay.com/sound-effects/film-special-effects-plate-put-down-88789/
+Oven/stove-ignite.mp3                 freesound_community https://pixabay.com/sound-effects/household-stove-36832/
+Oven/bell-ding.mp3                    floraphonic        https://pixabay.com/sound-effects/film-special-effects-hotel-bell-ding-1-174457/
+Oven/oven-fan-hum.mp3                 freesound_community https://pixabay.com/sound-effects/household-oven-fan-starting-73202/
+Feedback/perfect-fairy-sparkle.mp3    humordome          https://pixabay.com/sound-effects/fairy-sparkle-451414/
+Feedback/perfect-glitter-chime.mp3    humordome          https://pixabay.com/sound-effects/glitter-chime-451420/
+Feedback/good-correct.mp3             DRAGON-STUDIO      https://pixabay.com/sound-effects/technology-correct-472358/
+Feedback/ok-pling.mp3                 DRAGON-STUDIO      https://pixabay.com/sound-effects/film-special-effects-pop-402322/
+Feedback/miss-wrong-beep.mp3          Universfield       https://pixabay.com/sound-effects/film-special-effects-wrong-answer-beep-149895/
+Feedback/rejected-cartoon-slide.mp3   Universfield       https://pixabay.com/sound-effects/people-cartoon-slide-137598/
+Steps/step-start-whoosh.mp3           asproductionmusic  https://pixabay.com/sound-effects/film-special-effects-whoosh-1-589429/
+Steps/step-complete-ding.mp3          u_31vnwfmzt6       https://pixabay.com/sound-effects/film-special-effects-ding-126626/
+Ranks/gold-level-win.mp3              freesound_community https://pixabay.com/sound-effects/musical-level-win-6416/
+Ranks/silver-glockenspiel.mp3         freesound_community https://pixabay.com/sound-effects/film-special-effects-short-success-sound-glockenspiel-treasure-video-game-6346/
+Ranks/bronze-success.mp3              freesound_community https://pixabay.com/sound-effects/film-special-effects-success-1-6297/
+Ranks/no-rank-brass-fail.mp3          floraphonic        https://pixabay.com/sound-effects/film-special-effects-brass-fail-1-a-185074/
+Music/cooking-playful-swing.mp3       andriih            https://pixabay.com/music/france-cooking-cooking-music-640105/
+Music/menu-cheerful-cute.mp3          moodmode           https://pixabay.com/music/happy-childrens-tunes-cheerful-cute-245280/

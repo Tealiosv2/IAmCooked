@@ -16,6 +16,7 @@ MonoBehaviour:
   _instructions: Click to take the dish out at 40 minutes. It starts to burn after
     50!
   _weight: 0.125
+  _audio: {fileID: 11400000, guid: b45505e72c513490e9313807ccbaec1c, type: 2}
   _meterLabel: Bake time
   _unitSuffix: ' min'
   _startValue: 0

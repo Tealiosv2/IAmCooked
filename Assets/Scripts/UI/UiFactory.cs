@@ -63,6 +63,25 @@ namespace ImCooked.UI
             return image;
         }
 
+        /// <summary>A sprite image centered on its parent's center, ignoring raycasts.</summary>
+        public static Image CreateSprite(string name, Transform parent, Sprite sprite, Color color, Vector2 position,
+            Vector2 size)
+        {
+            var image = CreatePanel(name, parent, color);
+            image.sprite = sprite;
+            Place(image.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), position, size);
+            return image;
+        }
+
+        /// <summary>A panel with rounded corners (nine-sliced, so any size keeps the same corners).</summary>
+        public static Image CreateRoundedPanel(string name, Transform parent, Color color)
+        {
+            var image = CreatePanel(name, parent, color);
+            image.sprite = ProceduralSprites.RoundedRect;
+            image.type = Image.Type.Sliced;
+            return image;
+        }
+
         public static Text CreateText(string name, Transform parent, int fontSize, TextAnchor alignment, Color color,
             FontStyle style = FontStyle.Normal)
         {
@@ -88,6 +107,19 @@ namespace ImCooked.UI
             var text = CreateText("Label", image.transform, 30, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             Stretch(text.rectTransform);
             text.text = label;
+            return button;
+        }
+
+        /// <summary>A rounded button with a big outlined label, like the menu cards' main buttons.</summary>
+        public static Button CreateRoundedButton(string name, Transform parent, string label, Color color, int fontSize = 36)
+        {
+            var button = CreateButton(name, parent, label, color);
+            var image = (Image)button.targetGraphic;
+            image.sprite = ProceduralSprites.RoundedRect;
+            image.type = Image.Type.Sliced;
+            var text = button.GetComponentInChildren<Text>();
+            text.fontSize = fontSize;
+            AddOutline(text);
             return button;
         }
 

@@ -25,6 +25,9 @@ namespace ImCooked.Core
 
         public static event Action OnRestartRequested;
 
+        /// <summary>An option changed on the Options screen; read the new values from SaveService.Current.Options.</summary>
+        public static event Action OnOptionsChanged;
+
         public static void RaiseRecipeStart(RecipeDefinition recipe) => OnRecipeStart?.Invoke(recipe);
         public static void RaiseStepStart(StepInfo step) => OnStepStart?.Invoke(step);
         public static void RaiseActionStart(ActionInfo action) => OnActionStart?.Invoke(action);
@@ -35,6 +38,7 @@ namespace ImCooked.Core
         public static void RaiseStatusChanged(string status) => OnStatusChanged?.Invoke(status);
         public static void RaiseFadeRequested(float alpha, float seconds) => OnFadeRequested?.Invoke(alpha, seconds);
         public static void RaiseRestartRequested() => OnRestartRequested?.Invoke();
+        public static void RaiseOptionsChanged() => OnOptionsChanged?.Invoke();
 
         // Static events outlive a play session when domain reload is disabled, so clear them on every entry.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -50,6 +54,7 @@ namespace ImCooked.Core
             OnStatusChanged = null;
             OnFadeRequested = null;
             OnRestartRequested = null;
+            OnOptionsChanged = null;
         }
     }
 }

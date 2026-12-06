@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 796b5d23e7ea34086842554f0b89eabd, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: 
+  _perfect:
+    _clips:
+    - {fileID: 8300000, guid: 2be1de87de7b421983ef14b6a5262d91, type: 3}
+    - {fileID: 8300000, guid: 2b256a13e9dd42d29a90471aa41f463d, type: 3}
+    _volume: 0.7
+    _pitchVariance: 0.03
+  _good:
+    _clips:
+    - {fileID: 8300000, guid: b1da3b3692c74b36875b74f71c17f77a, type: 3}
+    _volume: 0.7
+    _pitchVariance: 0.03
+  _ok:
+    _clips:
+    - {fileID: 8300000, guid: 99caa3fafa6149b99b744e476f58538a, type: 3}
+    _volume: 0.7
+    _pitchVariance: 0.05
+  _miss:
+    _clips:
+    - {fileID: 8300000, guid: 051562bb37024aaaa43dce96cb59762b, type: 3}
+    _volume: 0.6
+    _pitchVariance: 0
+  _rejected:
+    _clips:
+    - {fileID: 8300000, guid: cbc0787d87c54f72a2ff73a2473a893e, type: 3}
+    _volume: 0.6
+    _pitchVariance: 0
+  _stepStart:
+    _clips:
+    - {fileID: 8300000, guid: d6e1e4c11623487c92429b7309f5b7c9, type: 3}
+    _volume: 0.5
+    _pitchVariance: 0
+  _stepComplete:
+    _clips:
+    - {fileID: 8300000, guid: acc5b7711a734277af4e652983cfa406, type: 3}
+    _volume: 0.7
+    _pitchVariance: 0
+  _goldJingle:
+    _clips:
+    - {fileID: 8300000, guid: 4b04b0efe3044c51a73cb92824dbf047, type: 3}
+    _volume: 0.9
+    _pitchVariance: 0
+  _silverJingle:
+    _clips:
+    - {fileID: 8300000, guid: 0e5ad2d0cf1f45fc9c6eba0aa49607b0, type: 3}
+    _volume: 0.9
+    _pitchVariance: 0
+  _bronzeJingle:
+    _clips:
+    - {fileID: 8300000, guid: d521182506df4e34a368e714948b6d34, type: 3}
+    _volume: 0.9
+    _pitchVariance: 0
+  _noRankJingle:
+    _clips:
+    - {fileID: 8300000, guid: d3c07c08a2d140a3b26a2b29b606ddf7, type: 3}
+    _volume: 0.9
+    _pitchVariance: 0
+  _menuMusic: {fileID: 8300000, guid: 4f2f0bbdeec645909483a76c434081c6, type: 3}
+  _cookingMusic: {fileID: 8300000, guid: e6f9919894434fc1a48a1a8fddbcb4e1, type: 3}

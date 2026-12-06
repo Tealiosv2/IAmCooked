@@ -14,6 +14,7 @@ namespace ImCooked.Core
         private Collider _grabbed;
         private Vector3 _startPoint;
         private Vector3 _lastPoint;
+        private Vector2 _lastScreenPosition;
 
         public event Action<DragInfo> DragStarted;
         public event Action<DragInfo> Dragged;
@@ -34,6 +35,18 @@ namespace ImCooked.Core
 
         private void Update()
         {
+            // A menu over the game takes the pointer. A drag it interrupts ends where it was, as if let go the moment the
+            // game paused; otherwise the click that closes the menu would drop the held item under the menu button.
+            if (PointerInput.Suppressed)
+            {
+                if (IsDragging)
+                {
+                    Release(_lastScreenPosition);
+                }
+
+                return;
+            }
+
             if (!PointerInput.TryGetPosition(out var position))
             {
                 return;
@@ -75,6 +88,7 @@ namespace ImCooked.Core
             _grabbed = PointerInput.TryRaycast(_camera, screenPosition, out var hit) ? hit.collider : null;
             _startPoint = point;
             _lastPoint = point;
+            _lastScreenPosition = screenPosition;
             IsDragging = true;
             DragStarted?.Invoke(new DragInfo(_grabbed, _startPoint, point, screenPosition));
         }
@@ -91,6 +105,7 @@ namespace ImCooked.Core
                 _lastPoint = point;
             }
 
+            _lastScreenPosition = screenPosition;
             Dragged?.Invoke(new DragInfo(_grabbed, _startPoint, _lastPoint, screenPosition));
         }
 
